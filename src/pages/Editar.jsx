@@ -1,63 +1,73 @@
 import { useParams, useNavigate } from "react-router-dom";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import axios from "axios";
 
-function Editar({ series, setSeries }) {
+function Editar() {
   const { id } = useParams();
   const navigate = useNavigate();
 
-  const serie = series.find(
-    (s) => s.id === Number(id)
-  );
+  const [titulo, setTitulo] = useState("");
+  const [temporadas, setTemporadas] = useState("");
+  const [lancamento, setLancamento] = useState("");
+  const [diretor, setDiretor] = useState("");
+  const [produtora, setProdutora] = useState("");
+  const [categoria, setCategoria] = useState("");
+  const [dataAssistida, setDataAssistida] = useState("");
 
-  const [titulo, setTitulo] = useState(
-    serie?.titulo || ""
-  );
+  useEffect(() => {
+    buscarSerie();
+  }, []);
 
-  const [temporadas, setTemporadas] = useState(
-    serie?.temporadas || ""
-  );
+  const buscarSerie = async () => {
+    try {
+      const resposta = await axios.get(
+        `http://localhost:5000/series/${id}`
+      );
 
-  const [lancamento, setLancamento] = useState(
-    serie?.lancamento || ""
-  );
+      const serie = resposta.data;
 
-  const [diretor, setDiretor] = useState(
-    serie?.diretor || ""
-  );
+      setTitulo(serie.title);
+      setTemporadas(serie.seasons);
+      setLancamento(serie.releaseDate);
+      setDiretor(serie.director);
+      setProdutora(serie.production);
+      setCategoria(serie.category);
+      setDataAssistida(serie.watchedAt);
 
-  const [produtora, setProdutora] = useState(
-    serie?.produtora || ""
-  );
+    } catch (erro) {
+      console.error(
+        "Erro ao buscar série:",
+        erro
+      );
+    }
+  };
 
-  const [categoria, setCategoria] = useState(
-    serie?.categoria || ""
-  );
-
-  const [dataAssistida, setDataAssistida] = useState(
-    serie?.dataAssistida || ""
-  );
-
-  const salvarEdicao = (e) => {
+  const salvarEdicao = async (e) => {
     e.preventDefault();
 
-    const listaAtualizada = series.map((s) =>
-      s.id === Number(id)
-        ? {
-            ...s,
-            titulo,
-            temporadas,
-            lancamento,
-            diretor,
-            produtora,
-            categoria,
-            dataAssistida,
-          }
-        : s
-    );
+    try {
+      await axios.put(
+        "http://localhost:5000/series",
+        {
+          id: Number(id),
+          title: titulo,
+          seasons: Number(temporadas),
+          releaseDate: lancamento,
+          director: diretor,
+          production: produtora,
+          category: categoria,
+          watchedAt: dataAssistida,
+        }
+      );
 
-    setSeries(listaAtualizada);
+      navigate("/series");
 
-    navigate("/series");
+    } catch (erro) {
+      console.error(
+        "Erro ao editar série:",
+        erro
+      );
+    }
   };
 
   return (
@@ -69,49 +79,63 @@ function Editar({ series, setSeries }) {
         <input
           type="text"
           value={titulo}
-          onChange={(e) => setTitulo(e.target.value)}
+          onChange={(e) =>
+            setTitulo(e.target.value)
+          }
         />
 
         <label>Número de Temporadas</label>
         <input
           type="number"
           value={temporadas}
-          onChange={(e) => setTemporadas(e.target.value)}
+          onChange={(e) =>
+            setTemporadas(e.target.value)
+          }
         />
 
         <label>Data de Lançamento</label>
         <input
           type="date"
           value={lancamento}
-          onChange={(e) => setLancamento(e.target.value)}
+          onChange={(e) =>
+            setLancamento(e.target.value)
+          }
         />
 
         <label>Diretor</label>
         <input
           type="text"
           value={diretor}
-          onChange={(e) => setDiretor(e.target.value)}
+          onChange={(e) =>
+            setDiretor(e.target.value)
+          }
         />
 
         <label>Produtora</label>
         <input
           type="text"
           value={produtora}
-          onChange={(e) => setProdutora(e.target.value)}
+          onChange={(e) =>
+            setProdutora(e.target.value)
+          }
         />
 
         <label>Categoria</label>
         <input
           type="text"
           value={categoria}
-          onChange={(e) => setCategoria(e.target.value)}
+          onChange={(e) =>
+            setCategoria(e.target.value)
+          }
         />
 
         <label>Data Assistida</label>
         <input
           type="date"
           value={dataAssistida}
-          onChange={(e) => setDataAssistida(e.target.value)}
+          onChange={(e) =>
+            setDataAssistida(e.target.value)
+          }
         />
 
         <button type="submit">

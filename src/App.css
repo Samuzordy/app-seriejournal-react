@@ -2,14 +2,26 @@ main {
   display: flex;
   justify-content: center;
   width: 100%;
-  padding-top: 40px;
+  padding-top: 30px;
 }
 
 .page-container {
+  background-color: rgba(255, 255, 255, 0.9);
+
+  padding: 30px;
+
+  border-radius: 12px;
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+
+  width: 100%;
+  max-width: 1000px;
+
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: 100%;
+
+  text-align: center;
 }
 
 form {
@@ -56,4 +68,9 @@ button {
 
 .serie-item button {
   margin-left: 5px;
+}
+
+.home-page,
+.sobre-page {
+  margin-top: 200px;
 }

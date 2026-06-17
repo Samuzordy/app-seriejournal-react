@@ -2,24 +2,47 @@ import { Link } from "react-router-dom";
 
 function NavBar() {
   return (
-    <nav>
-      <ul>
-        <li>
-          <Link to="/">Home</Link>
-        </li>
+    <nav className="navbar navbar-expand-lg navbar-dark bg-dark">
+      <div className="container">
 
-        <li>
-          <Link to="/sobre">Sobre</Link>
-        </li>
+        <Link
+          className="navbar-brand"
+          to="/"
+        >
+          🎬
+        </Link>
 
-        <li>
-          <Link to="/cadastro">Cadastro</Link>
-        </li>
+        <div className="navbar-nav">
+          <Link
+            className="nav-link"
+            to="/"
+          >
+            Home
+          </Link>
 
-        <li>
-          <Link to="/series">Listagem</Link>
-        </li>
-      </ul>
+          <Link
+            className="nav-link"
+            to="/sobre"
+          >
+            Sobre
+          </Link>
+
+          <Link
+            className="nav-link"
+            to="/cadastro"
+          >
+            Cadastro
+          </Link>
+
+          <Link
+            className="nav-link"
+            to="/series"
+          >
+            Séries
+          </Link>
+        </div>
+
+      </div>
     </nav>
   );
 }

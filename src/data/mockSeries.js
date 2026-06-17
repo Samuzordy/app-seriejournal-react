@@ -1,3 +1,6 @@
+// obsoleto dps da fase 1
+
+/*
 const mockSeries = [
   {
     id: 1,
@@ -21,4 +24,4 @@ const mockSeries = [
   },
 ];
 
-export default mockSeries;
+export default mockSeries; */

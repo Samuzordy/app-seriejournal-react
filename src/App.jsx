@@ -1,5 +1,4 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import { useState } from "react";
 
 import NavBar from "./components/NavBar/NavBar";
 
@@ -9,11 +8,7 @@ import Cadastro from "./pages/Cadastro";
 import Listagem from "./pages/Listagem";
 import Editar from "./pages/Editar";
 
-import mockSeries from "./data/mockSeries";
-
 function App() {
-  const [series, setSeries] = useState(mockSeries);
-
   return (
     <BrowserRouter>
       <NavBar />
@@ -22,36 +17,24 @@ function App() {
         <Routes>
           <Route path="/" element={<Home />} />
 
-          <Route path="/sobre" element={<Sobre />} />
-
           <Route
-            path="/editar/:id"
-            element={
-              <Editar
-                series={series}
-                setSeries={setSeries}
-              />
-            }
+            path="/sobre"
+            element={<Sobre />}
           />
 
           <Route
             path="/cadastro"
-            element={
-              <Cadastro
-                series={series}
-                setSeries={setSeries}
-              />
-            }
+            element={<Cadastro />}
           />
 
           <Route
             path="/series"
-            element={
-              <Listagem
-                series={series}
-                setSeries={setSeries}
-              />
-            }
+            element={<Listagem />}
+          />
+
+          <Route
+            path="/editar/:id"
+            element={<Editar />}
           />
         </Routes>
       </main>

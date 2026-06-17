@@ -1,6 +1,6 @@
 function Home() {
   return (
-    <div className="page-container">
+    <div className="page-container home-page">
       <h1>Página Inicial</h1>
 
       <p>
