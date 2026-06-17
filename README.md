@@ -92,13 +92,13 @@ Tela de recepção do usuário, apresentando o projeto Série Journal e sua fina
 
 ### Página Sobre
 
-![alt text](image-1.png)
+<img width="1918" height="917" alt="image-1" src="https://github.com/user-attachments/assets/e4c483ea-1a74-4142-9220-e787e1226d11" />
 
 Tela informativa contendo uma breve explicação sobre o objetivo do projeto e as funcionalidades disponíveis.
 
 ### Página Cadastro
 
-![alt text](image-2.png)
+<img width="1915" height="914" alt="image-2" src="https://github.com/user-attachments/assets/1bee232c-aba3-491a-a5d9-8bb904cc99af" />
 
 Tela contendo um formulário para cadastro de novas séries.
 
@@ -116,7 +116,7 @@ Após o envio do formulário, os dados são enviados para a API através de uma 
 
 ### Página Lista de Séries
 
-![alt text](image-3.png)
+<img width="1916" height="916" alt="image-3" src="https://github.com/user-attachments/assets/7e93596d-acb1-4a4e-9852-ee6d0ab61495" />
 
 Tela responsável por exibir as séries cadastradas na API.
 
@@ -129,7 +129,7 @@ Cada card apresenta as informações da série e disponibiliza botões para:
 
 ### Página Editar
 
-![alt text](image-4.png)
+<img width="1916" height="915" alt="image-4" src="https://github.com/user-attachments/assets/dfa4e800-48b4-40fc-8da7-5b79486e3d7a" />
 
 Tela responsável por editar os dados de uma série já cadastrada.
 
